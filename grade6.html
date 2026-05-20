@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌸 鬼殺隊英文訓練所 — 國小六年級</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap');
+
+:root {
+  --sakura: #f9c4d2;
+  --sakura2: #f4a0b8;
+  --deep: #1a0030;
+  --panel: rgba(255,255,255,0.08);
+  --panel2: rgba(255,255,255,0.05);
+  --border: rgba(249,196,210,0.35);
+  --gold: #ffe066;
+  --text: #fff5f8;
+  --muted: #c8a8bc;
+  --correct: rgba(80,200,100,0.18);
+  --wrong: rgba(220,80,80,0.18);
+  --correct-border: #6fdf8a;
+  --wrong-border: #f07070;
+}
+
+* { box-sizing:border-box; margin:0; padding:0; }
+
+body {
+  background: #1a0030;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(249,196,210,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse at 20% 80%, rgba(120,60,180,0.2) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 60%, rgba(200,80,120,0.12) 0%, transparent 50%);
+  color: var(--text);
+  font-family: 'Noto Sans TC', sans-serif;
+  min-height: 100vh;
+  padding-bottom: 60px;
+  overflow-x: hidden;
+}
+
+
+
+/* ── HERO ── */
+.hero {
+  position:relative; z-index:1;
+  text-align:center; padding:30px 20px 22px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(249,196,210,0.08) 0%, transparent 100%);
+}
+
+.grade-badge {
+  display:inline-block; margin-bottom:10px;
+  background: linear-gradient(135deg, var(--sakura2), #c060a0);
+  color:#fff; font-size:11px; font-weight:700;
+  padding:4px 16px; border-radius:20px; letter-spacing:2px;
+}
+.hero-title {
+  font-family:'Noto Serif TC',serif;
+  font-size:clamp(20px,5vw,28px);
+  color:var(--gold);
+  text-shadow:0 0 20px rgba(255,224,102,0.4);
+  line-height:1.3; margin-bottom:5px;
+  animation: title-glow 3s ease-in-out infinite;
+}
+@keyframes title-glow {
+  0%,100% { text-shadow:0 0 20px rgba(255,224,102,0.3); }
+  50%      { text-shadow:0 0 35px rgba(255,224,102,0.6), 0 0 60px rgba(249,196,210,0.2); }
+}
+.hero-sub { font-size:12px; color:var(--muted); }
+
+/* ── SCORE BAR ── */
+.score-bar {
+  max-width:680px; margin:14px auto 0; padding:10px 18px;
+  background:var(--panel); border:1px solid var(--border); border-radius:12px;
+  display:flex; align-items:center; justify-content:space-between;
+  font-size:13px; position:relative; z-index:1;
+  backdrop-filter:blur(8px);
+}
+.score-bar .label { color:var(--muted); }
+.score-bar .val { color:var(--gold); font-weight:700; font-size:15px; }
+.prog-wrap { flex:1; margin:0 14px; background:rgba(255,255,255,0.08); border-radius:10px; height:8px; overflow:hidden; }
+.prog-fill { height:100%; border-radius:10px; transition:width 0.5s cubic-bezier(.34,1.56,.64,1); width:0%;
+  background:linear-gradient(90deg,var(--sakura2),var(--gold)); }
+
+/* ── TABS ── */
+.tabs-wrap {
+  max-width:680px; margin:16px auto 0; padding:0 12px;
+  display:flex; gap:8px; flex-wrap:wrap; position:relative; z-index:1;
+}
+.tab-btn {
+  flex:1; min-width:100px; padding:10px 12px;
+  border-radius:10px; border:1.5px solid var(--border);
+  background:var(--panel2); color:var(--muted);
+  cursor:pointer; font-family:'Noto Sans TC',sans-serif;
+  font-size:13px; font-weight:500; transition:all 0.25s;
+  backdrop-filter:blur(6px);
+}
+.tab-btn:hover { border-color:var(--sakura); color:var(--text); transform:translateY(-2px); }
+.tab-btn.active {
+  background:linear-gradient(135deg,rgba(249,196,210,0.25),rgba(180,80,140,0.2));
+  color:var(--text); border-color:var(--sakura2);
+  box-shadow:0 4px 16px rgba(249,196,210,0.15);
+}
+
+/* ── SECTIONS ── */
+.section { display:none; max-width:680px; margin:16px auto 0; padding:0 12px; position:relative; z-index:1; }
+.section.active { display:block; }
+.sec-label { font-size:11px; color:var(--muted); margin-bottom:10px; }
+
+/* ── GLASS CARD ── */
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px; padding:20px; margin-bottom:12px;
+  backdrop-filter:blur(10px);
+  animation:card-in 0.35s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes card-in {
+  from { opacity:0; transform:translateY(16px) scale(0.97); }
+  to   { opacity:1; transform:translateY(0) scale(1); }
+}
+
+/* ── VOCAB ── */
+.vocab-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:10px; }
+.vi {
+  background:var(--panel2); border:1px solid var(--border);
+  border-radius:12px; padding:14px 10px; cursor:pointer;
+  transition:all 0.25s; text-align:center;
+  backdrop-filter:blur(6px);
+}
+.vi:hover { border-color:var(--sakura); transform:translateY(-4px) scale(1.03);
+  box-shadow:0 8px 24px rgba(249,196,210,0.2); }
+.vi-emoji { font-size:32px; margin-bottom:6px; transition:transform 0.3s; }
+.vi:hover .vi-emoji { transform:scale(1.2) rotate(8deg); }
+.vi-en { font-size:14px; font-weight:700; color:var(--text); }
+.speak-btn {
+  background:none; border:none; cursor:pointer;
+  font-size:14px; padding:0 2px; vertical-align:middle;
+  transition:transform 0.15s; display:inline-block;
+}
+.speak-btn:hover { transform:scale(1.3); }
+.vi-zh { font-size:11px; color:var(--muted); margin-top:3px; }
+.vi-price { font-size:12px; color:var(--gold); margin-top:4px; font-weight:700; }
+.vi-ex {
+  display:none; font-size:11px; color:#f0c8e0;
+  margin-top:8px; line-height:1.6; text-align:left;
+  background:rgba(249,196,210,0.08); border-radius:8px; padding:7px;
+  border-left:2px solid var(--sakura2);
+}
+.vi.open .vi-ex { display:block; animation:fadeIn 0.25s ease; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(-4px)} to{opacity:1;transform:none} }
+
+/* ── QUIZ ── */
+.q-header { font-size:11px; color:var(--muted); margin-bottom:8px; }
+.q-text { font-size:15px; font-weight:500; line-height:1.7; margin-bottom:14px; }
+.q-note { font-size:12px; color:var(--muted); margin-top:-8px; margin-bottom:10px; }
+.opts-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.opt-btn {
+  padding:11px 13px; border-radius:10px;
+  border:1.5px solid var(--border);
+  background:var(--panel2); color:var(--text);
+  cursor:pointer; font-family:'Noto Sans TC',sans-serif;
+  font-size:13px; text-align:left; transition:all 0.18s; line-height:1.4;
+}
+.opt-btn:hover:not(:disabled) {
+  border-color:var(--sakura); background:rgba(249,196,210,0.1);
+  transform:translateY(-2px);
+}
+.opt-btn:disabled { cursor:default; }
+.opt-btn.correct {
+  background:var(--correct); border-color:var(--correct-border);
+  animation:pop-correct 0.4s cubic-bezier(.34,1.56,.64,1);
+}
+.opt-btn.wrong {
+  background:var(--wrong); border-color:var(--wrong-border);
+  animation:shake 0.4s ease;
+}
+@keyframes pop-correct {
+  0%   { transform:scale(1); }
+  50%  { transform:scale(1.06); }
+  100% { transform:scale(1); }
+}
+@keyframes shake {
+  0%,100% { transform:translateX(0); }
+  20%     { transform:translateX(-6px); }
+  40%     { transform:translateX(6px); }
+  60%     { transform:translateX(-4px); }
+  80%     { transform:translateX(4px); }
+}
+
+/* ── FEEDBACK ── */
+.fb-box {
+  display:none; margin-top:12px; padding:10px 14px;
+  border-radius:10px; font-size:13px; line-height:1.6;
+}
+.fb-box.show { display:block; animation:fadeIn 0.3s ease; }
+.fb-box.ok {
+  background:rgba(80,200,100,0.1); border:1px solid var(--correct-border);
+  color:#a0f0b0;
+}
+.fb-box.fail {
+  background:rgba(220,80,80,0.1); border:1px solid var(--wrong-border);
+  color:#f0a8a8;
+}
+
+/* ── NEXT BTN ── */
+.next-btn {
+  display:none; margin-top:14px; padding:10px 26px; border-radius:10px;
+  background:linear-gradient(135deg,var(--sakura2),#a040a0);
+  color:#fff; border:none; cursor:pointer;
+  font-family:'Noto Sans TC',sans-serif; font-size:14px;
+  transition:all 0.2s; box-shadow:0 4px 14px rgba(200,80,160,0.3);
+}
+.next-btn:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(200,80,160,0.4); }
+.next-btn.show { display:inline-block; animation:fadeIn 0.3s ease; }
+
+/* ── FILL ── */
+.fill-input {
+  width:100%; padding:10px 14px; margin-top:10px;
+  border-radius:10px; border:1.5px solid var(--border);
+  background:var(--panel2); color:var(--text);
+  font-family:'Noto Sans TC',sans-serif; font-size:14px;
+  backdrop-filter:blur(6px); transition:border-color 0.2s;
+}
+.fill-input:focus { outline:none; border-color:var(--sakura2); }
+.sub-btn {
+  margin-top:8px; padding:8px 22px; border-radius:10px;
+  background:var(--panel2); color:var(--gold);
+  border:1px solid var(--border); cursor:pointer;
+  font-size:13px; font-family:'Noto Sans TC',sans-serif; transition:all 0.2s;
+}
+.sub-btn:hover { background:rgba(249,196,210,0.15); border-color:var(--sakura2); }
+
+/* ── CONFETTI ── */
+#confetti-layer {
+  position:fixed; top:0; left:0; width:100%; height:100%;
+  pointer-events:none; z-index:999; overflow:hidden;
+}
+.conf {
+  position:absolute; width:10px; height:10px; border-radius:2px;
+  top:-20px; opacity:0;
+  animation:conf-fall 1.2s ease-out forwards;
+}
+@keyframes conf-fall {
+  0%   { opacity:1; transform:translateY(0) rotate(0deg); }
+  100% { opacity:0; transform:translateY(100vh) rotate(720deg); }
+}
+
+/* ── RESULT ── */
+.result-card {
+  display:none; text-align:center; padding:32px 20px;
+  background:var(--panel); border:1px solid var(--border);
+  border-radius:16px; backdrop-filter:blur(10px);
+  animation:card-in 0.5s cubic-bezier(.34,1.56,.64,1);
+}
+.result-card h2 {
+  font-family:'Noto Serif TC',serif; font-size:20px;
+  color:var(--gold); margin-bottom:10px;
+}
+.result-big { font-size:56px; margin:12px 0; animation:mascot-bounce 2s ease-in-out infinite; display:inline-block; }
+.result-score { font-size:20px; font-weight:700; color:var(--gold); margin-bottom:6px; }
+.result-msg {
+  font-size:15px; color:var(--sakura); margin-bottom:6px; line-height:1.6;
+  font-family:'Noto Serif TC',serif;
+}
+.result-sub { font-size:12px; color:var(--muted); margin-bottom:20px; }
+.retry-btn {
+  padding:11px 30px; border-radius:12px;
+  background:linear-gradient(135deg,var(--sakura2),#a040a0);
+  color:#fff; border:none; cursor:pointer; font-size:15px;
+  font-family:'Noto Sans TC',sans-serif; transition:all 0.2s;
+  box-shadow:0 4px 16px rgba(200,80,160,0.35);
+}
+.retry-btn:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(200,80,160,0.5); }
+
+/* ── CHAR BUBBLE ── */
+.char-bubble {
+  display:flex; align-items:flex-end; gap:12px; margin-bottom:10px;
+}
+.char-icon { font-size:40px; animation:mascot-bounce 2.5s ease-in-out infinite; flex-shrink:0; }
+.char-text {
+  background:rgba(249,196,210,0.1); border:1px solid var(--border);
+  border-radius:12px 12px 12px 2px; padding:10px 14px;
+  font-size:13px; color:var(--text); line-height:1.6; max-width:85%;
+  backdrop-filter:blur(6px);
+  position:relative;
+}
+
+/* ── DIALOGUE ── */
+.dial {
+  background:rgba(249,196,210,0.07); border-left:3px solid var(--sakura2);
+  border-radius:0 8px 8px 0; padding:10px 14px; margin-bottom:10px;
+  font-size:13px; line-height:1.6; color:#f0c0d8;
+}
+
+.page-tip {
+  text-align:center; font-size:12px; color:var(--muted);
+  margin-top:24px; position:relative; z-index:1;
+}
+
+/* ── STAR BURST ── */
+.star-burst {
+  position:fixed; pointer-events:none; z-index:1000;
+  font-size:22px; animation:star-fly 0.8s ease-out forwards;
+}
+@keyframes star-fly {
+  0%   { opacity:1; transform:translate(0,0) scale(0.5); }
+  100% { opacity:0; transform:translate(var(--tx),var(--ty)) scale(1.5); }
+}
+</style>
+</head>
+<body>
+
+<!-- Confetti -->
+<div id="confetti-layer"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="grade-badge">🌸 國小六年級</div>
+  <div class="hero-title">🗡️ 鬼殺隊英文訓練所</div>
+  <div class="hero-sub">Here We Go 8 · Unit 3 · How Much Is the T-shirt?</div>
+</div>
+
+<!-- SCORE BAR -->
+<div style="max-width:680px;margin:0 auto;padding:0 12px;position:relative;z-index:1;">
+  <div class="score-bar">
+    <span class="label">⚔️ 斬魔積分</span>
+    <div class="prog-wrap"><div class="prog-fill" id="gProgress"></div></div>
+    <span class="val" id="gScore">0 / 0</span>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-wrap">
+  <button class="tab-btn active" onclick="switchTab('vocab',this)">📚 單字修煉</button>
+  <button class="tab-btn" onclick="switchTab('q1',this)">⚔️ 選擇題</button>
+  <button class="tab-btn" onclick="switchTab('q2',this)">✍️ 克漏字</button>
+  <button class="tab-btn" onclick="switchTab('q3',this)">💬 情境問答</button>
+</div>
+
+<!-- VOCAB -->
+<div class="section active" id="tab-vocab">
+  <p class="sec-label">🌸 點一下卡片看例句！</p>
+  <div class="vocab-grid" id="vocabGrid"></div>
+</div>
+
+<!-- Q1 -->
+<div class="section" id="tab-q1">
+  <div id="q1CharWrap" class="char-bubble"></div>
+  <div class="card" id="q1Card">
+    <div class="q-header" id="q1Header"></div>
+    <div class="q-text" id="q1Text"></div>
+    <div class="q-note" id="q1Note"></div>
+    <div class="opts-grid" id="q1Opts"></div>
+    <div class="fb-box" id="q1Fb"></div>
+    <button class="next-btn" id="q1Next" onclick="next(1)">下一題 ✨</button>
+  </div>
+  <div class="result-card" id="q1Result"></div>
+</div>
+
+<!-- Q2 -->
+<div class="section" id="tab-q2">
+  <div id="q2CharWrap" class="char-bubble"></div>
+  <div class="card" id="q2Card">
+    <div class="q-header" id="q2Header"></div>
+    <div class="q-text" id="q2Text"></div>
+    <div style="font-size:12px;color:#a090b8;margin-top:4px;" id="q2Hint"></div>
+    <input class="fill-input" id="q2Input" placeholder="填入英文答案…" onkeydown="if(event.key==='Enter')submitFill()">
+    <button class="sub-btn" onclick="submitFill()">確認 ✓</button>
+    <div class="fb-box" id="q2Fb"></div>
+    <button class="next-btn" id="q2Next" onclick="next(2)">下一題 ✨</button>
+  </div>
+  <div class="result-card" id="q2Result"></div>
+</div>
+
+<!-- Q3 -->
+<div class="section" id="tab-q3">
+  <div id="q3CharWrap" class="char-bubble"></div>
+  <div class="card" id="q3Card">
+    <div class="q-header" id="q3Header"></div>
+    <div class="dial" id="q3Dial" style="display:none"></div>
+    <div class="q-text" id="q3Text"></div>
+    <div class="opts-grid" id="q3Opts"></div>
+    <div class="fb-box" id="q3Fb"></div>
+    <button class="next-btn" id="q3Next" onclick="next(3)">下一題 ✨</button>
+  </div>
+  <div class="result-card" id="q3Result"></div>
+</div>
+
+<p class="page-tip">🌸 炭治郎說：不害怕，才能學得好！加油！</p>
+
+<script>
+// ── DATA ──────────────────────────────────────────────
+const vocab=[
+  {emoji:'👕',en:'T-shirt',zh:'T恤',price:'$10',ex:'A: How much is the T-shirt?\nB: It\'s ten dollars.'},
+  {emoji:'🧥',en:'jacket',zh:'夾克',price:'$60',ex:'A: How much is the jacket?\nB: It\'s sixty dollars.'},
+  {emoji:'👗',en:'dress',zh:'洋裝',price:'$25',ex:'A: How much is the dress?\nB: It\'s twenty-five dollars.'},
+  {emoji:'🩱',en:'skirt',zh:'裙子',price:'$15',ex:'A: How much is the skirt?\nB: It\'s fifteen dollars.'},
+  {emoji:'👖',en:'pants',zh:'長褲',price:'$20',ex:'A: How much are the pants?\nB: They\'re twenty dollars.'},
+  {emoji:'👔',en:'jeans',zh:'牛仔褲',price:'$30',ex:'A: How much are the jeans?\nB: They\'re thirty dollars.'},
+  {emoji:'🩲',en:'shorts',zh:'短褲',price:'$10',ex:'A: How much are the shorts?\nB: They\'re ten dollars.'},
+  {emoji:'🧤',en:'coat',zh:'外套/大衣',price:'$45',ex:'A: How much is the coat?\nB: It\'s forty-five dollars.'},
+  {emoji:'🧢',en:'hat',zh:'帽子',price:'$7',ex:'A: How much is the hat?\nB: It\'s seven dollars.'},
+  {emoji:'👟',en:'shoes',zh:'鞋子',price:'$40',ex:'A: How much are the shoes?\nB: They\'re forty dollars.'},
+];
+
+// 角色對白（問題開始前出現）
+const chars=[
+  {icon:'🐻',line:'嗯……讓我來考考你！準備好了嗎？'},
+  {icon:'🌸',line:'這題有點難喔，仔細想想！'},
+  {icon:'⚔️',line:'集中注意力！這是鬼殺隊的考驗！'},
+  {icon:'🐻',line:'加油！你一定可以的！'},
+  {icon:'🌺',line:'記住：is 用在單數，are 用在複數！'},
+];
+
+const q1s=[
+  {q:'要問「這件T恤多少錢？」應該說：',note:'',
+   opts:['How much is the T-shirt?','How many is the T-shirt?','How much are the T-shirt?','What price the T-shirt?'],
+   ans:0, tip:'單件衣服用 "is"，複數衣物用 "are"！T-shirt 是單數。'},
+  {q:'pants（長褲）是複數，所以要問：',note:'',
+   opts:['How much is the pants?','How much are the pants?','How many are the pants?','What is the pants?'],
+   ans:1, tip:'pants / jeans / shorts 永遠是複數，搭配 "are"！'},
+  {q:'"It\'s fifteen dollars." 是多少錢？',note:'',
+   opts:['$50','$15','$5','$150'],
+   ans:1, tip:'fifteen = 15！和 fifty（50）要分清楚！'},
+  {q:'"They\'re one hundred dollars." 代表什麼？',note:'',
+   opts:['它是一百元','它們是一千元','它們是一百元','它是十元'],
+   ans:2, tip:'They\'re = They are，複數衣物要用 They\'re 回答！'},
+  {q:'店員問你「How much is the dress?」，你應該回答：',note:'',
+   opts:['It\'s twenty-five dollars.','How much is it?','Yes, it is.','I want this dress.'],
+   ans:0, tip:'問單數衣物的價格，回答用「It\'s __ dollars.」'},
+  {q:'「How much are the jeans?」正確的回答是：',note:'',
+   opts:['It\'s thirty dollars.','They\'re thirty dollars.','Is thirty dollars.','Thirty dollar.'],
+   ans:1, tip:'jeans 是複數，回答要用 "They\'re"！'},
+  {q:'哪件衣服問價格時用 "are"？',note:'',
+   opts:['jacket','dress','shorts','hat'],
+   ans:2, tip:'shorts（短褲）是複數，用 are。jacket/dress/hat 是單數，用 is！'},
+  {q:'"It\'s forty-five dollars." 是多少錢？',note:'',
+   opts:['$54','$405','$45','$450'],
+   ans:2, tip:'forty-five = 45！'},
+  {q:'衣服在特賣，原價 $60 打五折，現在多少錢？',note:'50% off = 打五折',
+   opts:['$30 — They\'re thirty dollars.','$12 — They\'re twelve dollars.','$60 — It\'s sixty dollars.','$6 — It\'s six dollars.'],
+   ans:0, tip:'50% off = 原價的一半！$60 ÷ 2 = $30'},
+  {q:'你想買一件夾克，應該問：',note:'',
+   opts:['How much is the jacket?','How much are the jacket?','How many is the jacket?','What color is the jacket?'],
+   ans:0, tip:'jacket 是單數，用 "is"！'},
+];
+
+const q2s=[
+  {q:'____ much is the dress?',zh:'洋裝多少錢？',ans:'how',hint:'疑問詞：H＿＿'},
+  {q:'It\'s ____ dollars.',zh:'它是十元。',ans:'ten',hint:'10 = ___'},
+  {q:'How much ____ the pants?',zh:'長褲多少錢？（複數）',ans:'are',hint:'pants 是複數，用 is 還是 are？'},
+  {q:'They\'re ____ dollars.',zh:'它們是三十元。',ans:'thirty',hint:'30 = ___'},
+  {q:'How much is the ____?',zh:'T恤多少錢？',ans:'t-shirt',hint:'T恤英文？'},
+  {q:'It\'s forty-____ dollars.',zh:'它是四十五元。',ans:'five',hint:'45 = forty-____'},
+  {q:'How much ____ the shoes?',zh:'鞋子多少錢？（複數）',ans:'are',hint:'shoes 是複數！'},
+  {q:'____ re twenty dollars.',zh:'它們是二十元。',ans:'they',hint:'複數衣物回答：____\'re twenty dollars.'},
+];
+
+const q3s=[
+  {dial:'🛍️ 你走進服裝店，看到一件漂亮的裙子（skirt），定價 $15。',
+   q:'你要怎麼問店員價格？',
+   opts:['How much is the skirt?','How many is the skirt?','How much are the skirt?','What is the skirt?'],
+   ans:0, tip:'skirt 是單數，用 "is"！'},
+  {dial:'🏪 店員說「It\'s twenty-five dollars.」',
+   q:'店員的意思是？',
+   opts:['這件衣服是二十元','這件衣服是二十五元','這件衣服是五十二元','這件衣服是兩百五十元'],
+   ans:1, tip:'twenty-five = 25！'},
+  {dial:'👖 架上有一件牛仔褲（jeans），你很喜歡。',
+   q:'你應該說什麼來問價格？',
+   opts:['How much is the jeans?','How much are the jeans?','How many are the jeans?','What much are the jeans?'],
+   ans:1, tip:'jeans 是複數，要用 "are"！'},
+  {dial:'🧥 朋友問你 "How much is the coat?"，展示架上寫著 $45。',
+   q:'你應該怎麼回答朋友？',
+   opts:['They\'re forty-five dollars.','It\'s forty-five dollars.','It\'s fourteen dollars.','They\'re fourteen dollars.'],
+   ans:1, tip:'coat 是單數，回答用 "It\'s"，forty-five = 45！'},
+  {dial:'🎉 BIG SALE！所有商品打五折（50% off）！',
+   q:'原價 $60 的外套現在多少錢？',
+   opts:['It\'s thirty dollars.','It\'s sixty dollars.','It\'s twelve dollars.','It\'s six dollars.'],
+   ans:0, tip:'50% off = 原價一半！$60 ÷ 2 = $30！'},
+  {dial:'👟 你看到一雙鞋子（shoes），標價 $40。',
+   q:'正確的說法是？',
+   opts:['It\'s forty dollars.','They\'re forty dollars.','They\'re fourteen dollars.','It\'s fourteen dollars.'],
+   ans:1, tip:'shoes 是複數，回答用 "They\'re"！'},
+];
+
+// 成績訊息
+const resultMsgs = {
+  100: {emoji:'🏆', chars:'炭治郎眼中閃著光！', main:'完美！你已經是鬼殺隊的驕傲！', sub:'100分達成！所有服裝英文全通過！'},
+  90:  {emoji:'⭐', chars:'義勇微微點了頭……', main:'優秀！你已經接近柱的境界了！', sub:'繼續這樣下去，鬼不是你的對手！'},
+  80:  {emoji:'🗡️', chars:'胡蝶忍給你點讚！', main:'很棒！你有鬼殺隊的實力！', sub:'再練習幾次，你就能當柱了！'},
+  70:  {emoji:'🌸', chars:'炭治郎說：「你正在進步中！」', main:'不錯喔！繼續加油！', sub:'多練幾次克漏字，你會更厲害！'},
+  60:  {emoji:'💪', chars:'善逸鼓勵你：「我也是練很久的！」', main:'快要到了！再衝一次！', sub:'記住：is 單數，are 複數！'},
+  0:   {emoji:'🌺', chars:'炭治郎說：「不怕，我也跌倒過很多次！」', main:'不要放棄！每次練習都是進步！', sub:'先回去看看單字卡，再來挑戰！'},
+};
+
+function getResultMsg(pct){
+  if(pct===100)return resultMsgs[100];
+  if(pct>=90)return resultMsgs[90];
+  if(pct>=80)return resultMsgs[80];
+  if(pct>=70)return resultMsgs[70];
+  if(pct>=60)return resultMsgs[60];
+  return resultMsgs[0];
+}
+
+// ── STATE ────────────────────────────────────────────
+const state={q1:{i:0,s:0,t:0},q2:{i:0,s:0,t:0},q3:{i:0,s:0,t:0}};
+
+function updateBar(){
+  const s=state.q1.s+state.q2.s+state.q3.s;
+  const t=state.q1.t+state.q2.t+state.q3.t;
+  document.getElementById('gScore').textContent=s+' / '+t;
+  document.getElementById('gProgress').style.width=(t?Math.round(s/t*100):0)+'%';
+}
+
+// ── 語音發音 ─────────────────────────────────────────
+function speak(text, btn){
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-US';
+  utter.rate = 0.85;
+  utter.pitch = 1.1;
+  if(btn){
+    btn.textContent = '🔊';
+    btn.style.color = '#ffe066';
+    utter.onend = () => { btn.textContent = '🔈'; btn.style.color = ''; };
+  }
+  window.speechSynthesis.speak(utter);
+}
+
+// ── VOCAB ────────────────────────────────────────────
+function speakBtn(text){
+  const safe = text.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+  return `<button class="speak-btn" data-speak="${safe}" onclick="event.stopPropagation();speak(this.dataset.speak,this)" title="點我聽發音">🔈</button>`;
+}
+
+function renderVocab(){
+  document.getElementById('vocabGrid').innerHTML=vocab.map((v,i)=>{
+    const exLines = v.ex.split('\n');
+    const exHTML = exLines.map(line => {
+      const isEng = /^[A-Za-z]/.test(line.trim());
+      return `<span>${line}${isEng?' '+speakBtn(line.trim()):''}</span>`;
+    }).join('<br>');
+    return `<div class="vi" id="vi${i}" onclick="toggleVi(${i})">
+      <div class="vi-emoji">${v.emoji}</div>
+      <div class="vi-en">${v.en} ${speakBtn(v.en)}</div>
+      <div class="vi-zh">${v.zh}</div>
+      <div class="vi-price">${v.price}</div>
+      <div class="vi-ex">${exHTML}</div>
+    </div>`;
+  }).join('');
+}
+function toggleVi(i){document.getElementById('vi'+i).classList.toggle('open');}
+
+// ── TABS ─────────────────────────────────────────────
+function switchTab(name,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  btn.classList.add('active');
+  if(name==='q1'&&state.q1.t===0&&state.q1.i===0)renderQ(1);
+  if(name==='q2'&&state.q2.t===0&&state.q2.i===0)renderQ(2);
+  if(name==='q3'&&state.q3.t===0&&state.q3.i===0)renderQ(3);
+}
+
+// ── CHAR BUBBLE ──────────────────────────────────────
+function showChar(n){
+  const c=chars[Math.floor(Math.random()*chars.length)];
+  const wrap=document.getElementById('q'+n+'CharWrap');
+  wrap.innerHTML=`<div class="char-icon">${c.icon}</div><div class="char-text">${c.line}</div>`;
+  wrap.style.animation='none'; wrap.offsetHeight;
+  wrap.style.animation='fadeIn 0.4s ease';
+}
+
+// ── RENDER Q ─────────────────────────────────────────
+function renderQ(n){
+  const qs=n===1?q1s:n===2?q2s:q3s;
+  const s=state['q'+n];
+  if(s.i>=qs.length){showResult(n);return;}
+  const q=qs[s.i];
+  const card=document.getElementById('q'+n+'Card');
+  const res=document.getElementById('q'+n+'Result');
+  card.style.display='block'; res.style.display='none';
+  card.style.animation='none'; card.offsetHeight; card.style.animation='card-in 0.35s cubic-bezier(.34,1.56,.64,1)';
+
+  document.getElementById('q'+n+'Header').textContent=`第 ${s.i+1} 題 / ${qs.length}　｜　得分：${s.s} / ${s.t}`;
+  document.getElementById('q'+n+'Fb').className='fb-box';
+  document.getElementById('q'+n+'Next').classList.remove('show');
+  showChar(n);
+
+  const hasEng = t => /[A-Za-z]{2,}/.test(t);
+
+  if(n===1){
+    const qText = document.getElementById('q1Text');
+    qText.innerHTML = q.q + (hasEng(q.q) ? ' '+speakBtn(q.q) : '');
+    document.getElementById('q1Note').textContent=q.note||'';
+    document.getElementById('q1Opts').innerHTML=q.opts.map((o,i)=>
+      `<button class="opt-btn" onclick="ans1(${i})">${o}${hasEng(o)?' '+speakBtn(o):''}</button>`).join('');
+  }else if(n===2){
+    document.getElementById('q2Text').innerHTML=
+      q.q+(hasEng(q.q)?' '+speakBtn(q.q):'')+
+      '<br><span style="font-size:12px;color:var(--muted)">'+q.zh+'</span>';
+    document.getElementById('q2Hint').textContent='💡 提示：'+q.hint;
+    const inp=document.getElementById('q2Input');
+    inp.value='';inp.disabled=false;
+    document.querySelector('#tab-q2 .sub-btn').disabled=false;
+  }else{
+    const d=document.getElementById('q3Dial');
+    if(q.dial){d.style.display='block';d.innerHTML=q.dial+(hasEng(q.dial)?' '+speakBtn(q.dial):'');}
+    else d.style.display='none';
+    document.getElementById('q3Text').innerHTML=q.q+(hasEng(q.q)?' '+speakBtn(q.q):'');
+    document.getElementById('q3Opts').innerHTML=q.opts.map((o,i)=>
+      `<button class="opt-btn" onclick="ans3(${i})">${o}${hasEng(o)?' '+speakBtn(o):''}</button>`).join('');
+  }
+}
+
+// ── CONFETTI ─────────────────────────────────────────
+function fireConfetti(good){
+  const layer=document.getElementById('confetti-layer');
+  const colors=good
+    ?['#f9c4d2','#ffe066','#a0f0b0','#c0a0ff','#ffb0e0']
+    :['#ff8888','#ffb070','#fff0a0'];
+  const emojis=good?['⭐','✨','🌸','💮']:['💪'];
+  for(let i=0;i<(good?18:6);i++){
+    const el=document.createElement('div');
+    el.className='conf';
+    if(good&&Math.random()>0.5){
+      el.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+      el.style.background='none';el.style.fontSize='18px';el.style.width='auto';el.style.height='auto';
+    }else{
+      el.style.background=colors[Math.floor(Math.random()*colors.length)];
+      el.style.borderRadius=Math.random()>0.5?'50%':'2px';
+    }
+    el.style.left=Math.random()*100+'%';
+    el.style.animationDuration=(0.8+Math.random()*0.8)+'s';
+    el.style.animationDelay=(Math.random()*0.4)+'s';
+    layer.appendChild(el);
+    setTimeout(()=>el.remove(),2000);
+  }
+}
+
+// ── STAR BURST ───────────────────────────────────────
+function starBurst(btn){
+  const rect=btn.getBoundingClientRect();
+  for(let i=0;i<6;i++){
+    const el=document.createElement('div');
+    el.className='star-burst';
+    el.textContent=['⭐','✨','🌟','💫'][Math.floor(Math.random()*4)];
+    el.style.left=rect.left+rect.width/2+'px';
+    el.style.top=rect.top+rect.height/2+'px';
+    const angle=Math.random()*360;
+    const dist=40+Math.random()*60;
+    el.style.setProperty('--tx',Math.cos(angle*Math.PI/180)*dist+'px');
+    el.style.setProperty('--ty',Math.sin(angle*Math.PI/180)*dist+'px');
+    el.style.animationDelay=(i*0.06)+'s';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),1000);
+  }
+}
+
+// ── ANSWER ───────────────────────────────────────────
+function ans1(i){
+  const s=state.q1;const q=q1s[s.i];
+  const btns=document.querySelectorAll('#q1Opts .opt-btn');
+  btns.forEach(b=>b.disabled=true);s.t++;
+  const fb=document.getElementById('q1Fb');
+  const correct=q.opts[q.ans];
+  if(i===q.ans){
+    s.s++;btns[i].classList.add('correct');
+    fb.innerHTML='🌸 正確！'+q.tip;fb.className='fb-box show ok';
+    fireConfetti(true);starBurst(btns[i]);
+  }else{
+    btns[i].classList.add('wrong');btns[q.ans].classList.add('correct');
+    fb.innerHTML=`💪 答錯了！${q.tip}<br>✅ 正確答案：${correct} ${speakBtn(correct)}`;
+    fb.className='fb-box show fail';fireConfetti(false);
+  }
+  updateBar();document.getElementById('q1Next').classList.add('show');
+}
+
+function submitFill(){
+  const s=state.q2;const q=q2s[s.i];
+  const inp=document.getElementById('q2Input');
+  const val=inp.value.trim().toLowerCase();
+  inp.disabled=true;document.querySelector('#tab-q2 .sub-btn').disabled=true;
+  s.t++;
+  const fb=document.getElementById('q2Fb');
+  if(val===q.ans.toLowerCase()){
+    s.s++;fb.innerHTML=`🌸 正確！答案是：${q.ans} ${speakBtn(q.ans)}`;fb.className='fb-box show ok';
+    fireConfetti(true);
+  }else{
+    fb.innerHTML=`💪 答錯了！正確答案是：${q.ans} ${speakBtn(q.ans)}`;fb.className='fb-box show fail';
+    fireConfetti(false);
+  }
+  updateBar();document.getElementById('q2Next').classList.add('show');
+}
+
+function ans3(i){
+  const s=state.q3;const q=q3s[s.i];
+  const btns=document.querySelectorAll('#q3Opts .opt-btn');
+  btns.forEach(b=>b.disabled=true);s.t++;
+  const fb=document.getElementById('q3Fb');
+  const correct=q.opts[q.ans];
+  if(i===q.ans){
+    s.s++;btns[i].classList.add('correct');
+    fb.innerHTML='🌸 正確！'+q.tip;fb.className='fb-box show ok';
+    fireConfetti(true);starBurst(btns[i]);
+  }else{
+    btns[i].classList.add('wrong');btns[q.ans].classList.add('correct');
+    fb.innerHTML=`💪 答錯了！${q.tip}<br>✅ 正確答案：${correct} ${speakBtn(correct)}`;
+    fb.className='fb-box show fail';fireConfetti(false);
+  }
+  updateBar();document.getElementById('q'+3+'Next').classList.add('show');
+}
+
+function next(n){state['q'+n].i++;renderQ(n);}
+
+// ── RESULT ───────────────────────────────────────────
+function showResult(n){
+  const s=state['q'+n];
+  document.getElementById('q'+n+'Card').style.display='none';
+  document.getElementById('q'+n+'CharWrap').innerHTML='';
+  const pct=s.t?Math.round(s.s/s.t*100):0;
+  const m=getResultMsg(pct);
+  // big confetti
+  setTimeout(()=>fireConfetti(true),100);
+  setTimeout(()=>fireConfetti(true),500);
+  if(pct>=80)setTimeout(()=>fireConfetti(true),900);
+  const r=document.getElementById('q'+n+'Result');
+  r.innerHTML=`
+    <div style="font-size:13px;color:var(--muted);margin-bottom:8px">${m.chars}</div>
+    <div class="result-big">${m.emoji}</div>
+    <div class="result-score">${s.s} / ${s.t} 題正確（${pct}%）</div>
+    <div class="result-msg">${m.main}</div>
+    <div class="result-sub">${m.sub}</div>
+    <button class="retry-btn" onclick="retryQ(${n})">再挑戰一次 🔄</button>
+  `;
+  r.style.display='block';
+}
+
+function retryQ(n){
+  state['q'+n]={i:0,s:0,t:0};
+  document.getElementById('q'+n+'Result').style.display='none';
+  document.getElementById('q'+n+'Card').style.display='block';
+  renderQ(n);updateBar();
+}
+
+renderVocab();
+</script>
+</body>
+</html>

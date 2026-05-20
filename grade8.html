@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌊 鬼殺隊英文修煉場 — 國中二年級</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap');
+
+:root {
+  --water: #4ecdc4;
+  --water2: #2a9d8f;
+  --deep: #061420;
+  --panel: rgba(255,255,255,0.07);
+  --panel2: rgba(255,255,255,0.04);
+  --border: rgba(78,205,196,0.3);
+  --gold: #ffd166;
+  --fire: #ef476f;
+  --text: #e8f8f7;
+  --muted: #7ab8b4;
+  --correct: rgba(80,200,160,0.18);
+  --wrong: rgba(220,80,80,0.18);
+  --correct-border: #4ecdc4;
+  --wrong-border: #ef476f;
+}
+
+* { box-sizing:border-box; margin:0; padding:0; }
+
+body {
+  background: var(--deep);
+  background-image:
+    radial-gradient(ellipse at 30% 10%, rgba(78,205,196,0.12) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 70%, rgba(42,157,143,0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 10% 80%, rgba(239,71,111,0.07) 0%, transparent 45%);
+  color: var(--text);
+  font-family: 'Noto Sans TC', sans-serif;
+  min-height: 100vh;
+  padding-bottom: 60px;
+  overflow-x: hidden;
+}
+
+/* ── HERO ── */
+.hero {
+  position:relative; z-index:1;
+  text-align:center; padding:30px 20px 22px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(78,205,196,0.07) 0%, transparent 100%);
+  overflow:hidden;
+}
+.hero::before {
+  content:'';
+  position:absolute; bottom:0; left:0; right:0; height:3px;
+  background: linear-gradient(90deg, transparent, var(--water), var(--gold), var(--water), transparent);
+  animation: shimmer 3s ease-in-out infinite;
+}
+@keyframes shimmer {
+  0%,100% { opacity:0.4; }
+  50%      { opacity:1; }
+}
+.grade-badge {
+  display:inline-block; margin-bottom:12px;
+  background: linear-gradient(135deg, var(--water2), #1a6e80);
+  color:#fff; font-size:11px; font-weight:700;
+  padding:4px 16px; border-radius:20px; letter-spacing:2px;
+}
+.hero-title {
+  font-family:'Noto Serif TC',serif;
+  font-size:clamp(20px,5vw,28px);
+  color:var(--gold);
+  line-height:1.3; margin-bottom:6px;
+  animation: title-pulse 4s ease-in-out infinite;
+}
+@keyframes title-pulse {
+  0%,100% { text-shadow:0 0 20px rgba(255,209,102,0.3); }
+  50%      { text-shadow:0 0 40px rgba(255,209,102,0.7), 0 0 80px rgba(78,205,196,0.2); }
+}
+.hero-sub { font-size:12px; color:var(--muted); }
+
+/* ── WATER WAVE DECO ── */
+.wave-deco {
+  display:flex; justify-content:center; gap:6px;
+  margin:10px 0 0;
+}
+.wave-dot {
+  width:6px; height:6px; border-radius:50%;
+  background:var(--water); opacity:0.6;
+  animation:wave-dot 1.6s ease-in-out infinite;
+}
+.wave-dot:nth-child(2) { animation-delay:0.2s; }
+.wave-dot:nth-child(3) { animation-delay:0.4s; }
+.wave-dot:nth-child(4) { animation-delay:0.6s; }
+.wave-dot:nth-child(5) { animation-delay:0.8s; }
+@keyframes wave-dot {
+  0%,100% { transform:translateY(0); opacity:0.4; }
+  50%      { transform:translateY(-6px); opacity:1; }
+}
+
+/* ── SCORE BAR ── */
+.score-bar {
+  max-width:720px; margin:14px auto 0; padding:10px 18px;
+  background:var(--panel); border:1px solid var(--border); border-radius:12px;
+  display:flex; align-items:center; justify-content:space-between;
+  font-size:13px; position:relative; z-index:1;
+  backdrop-filter:blur(8px);
+}
+.score-bar .label { color:var(--muted); }
+.score-bar .val { color:var(--gold); font-weight:700; font-size:15px; }
+.prog-wrap { flex:1; margin:0 14px; background:rgba(255,255,255,0.06); border-radius:10px; height:8px; overflow:hidden; }
+.prog-fill {
+  height:100%; border-radius:10px; width:0%;
+  background:linear-gradient(90deg,var(--water2),var(--water),var(--gold));
+  transition:width 0.5s cubic-bezier(.34,1.56,.64,1);
+}
+
+/* ── TABS ── */
+.tabs-wrap {
+  max-width:720px; margin:16px auto 0; padding:0 12px;
+  display:flex; gap:8px; flex-wrap:wrap; position:relative; z-index:1;
+}
+.tab-btn {
+  flex:1; min-width:100px; padding:10px 12px;
+  border-radius:10px; border:1.5px solid var(--border);
+  background:var(--panel2); color:var(--muted);
+  cursor:pointer; font-family:'Noto Sans TC',sans-serif;
+  font-size:13px; font-weight:500; transition:all 0.25s;
+  backdrop-filter:blur(6px);
+}
+.tab-btn:hover { border-color:var(--water); color:var(--text); transform:translateY(-2px); }
+.tab-btn.active {
+  background:linear-gradient(135deg,rgba(78,205,196,0.2),rgba(42,157,143,0.15));
+  color:var(--text); border-color:var(--water);
+  box-shadow:0 4px 16px rgba(78,205,196,0.15);
+}
+
+/* ── SECTIONS ── */
+.section { display:none; max-width:720px; margin:16px auto 0; padding:0 12px; position:relative; z-index:1; }
+.section.active { display:block; }
+.sec-label { font-size:11px; color:var(--muted); margin-bottom:10px; letter-spacing:1px; }
+
+/* ── GLASS CARD ── */
+.card {
+  background:var(--panel); border:1px solid var(--border);
+  border-radius:16px; padding:20px; margin-bottom:12px;
+  backdrop-filter:blur(10px);
+  animation:card-in 0.35s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes card-in {
+  from { opacity:0; transform:translateY(16px) scale(0.97); }
+  to   { opacity:1; transform:translateY(0) scale(1); }
+}
+
+/* ── VOCAB ── */
+.vocab-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(138px,1fr)); gap:10px; }
+.vi {
+  background:var(--panel2); border:1px solid rgba(78,205,196,0.25);
+  border-radius:12px; padding:14px 10px; cursor:pointer;
+  transition:all 0.25s; text-align:center; backdrop-filter:blur(6px);
+}
+.vi:hover {
+  border-color:var(--water); transform:translateY(-4px) scale(1.03);
+  box-shadow:0 8px 24px rgba(78,205,196,0.18);
+}
+.vi-emoji { font-size:30px; margin-bottom:6px; transition:transform 0.3s; }
+.vi:hover .vi-emoji { transform:scale(1.2) rotate(-5deg); }
+.vi-en { font-size:13px; font-weight:700; color:var(--text); }
+.speak-btn {
+  background:none; border:none; cursor:pointer;
+  font-size:14px; padding:0 2px; vertical-align:middle;
+  transition:transform 0.15s; display:inline-block;
+}
+.speak-btn:hover { transform:scale(1.3); }
+.vi-zh { font-size:11px; color:var(--muted); margin-top:3px; }
+.vi-ipa { font-size:10px; color:#4a8a86; margin-top:2px; }
+.vi-ex {
+  display:none; font-size:11px; color:#9fe0dc;
+  margin-top:8px; line-height:1.6; text-align:left;
+  background:rgba(78,205,196,0.07); border-radius:8px; padding:7px;
+  border-left:2px solid var(--water2);
+}
+.vi.open .vi-ex { display:block; animation:fadeIn 0.25s ease; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(-4px)} to{opacity:1;transform:none} }
+
+/* ── GRAMMAR BOX ── */
+.grammar-box {
+  background:var(--panel); border:1px solid var(--border);
+  border-radius:14px; padding:18px; margin-bottom:12px;
+  backdrop-filter:blur(8px);
+}
+.grammar-box h3 { font-size:14px; color:var(--gold); margin-bottom:12px; }
+.pattern {
+  background:var(--panel2); border-radius:8px; padding:10px 14px;
+  font-size:13px; margin-bottom:8px; color:#b0e8e4;
+  border-left:3px solid var(--water2); line-height:1.7;
+}
+.pattern .ex { font-size:12px; color:var(--muted); margin-top:5px; padding-left:4px; }
+.pattern strong { color:var(--water); }
+.warn { color:var(--fire); font-size:12px; margin-top:4px; }
+
+/* ── QUIZ ── */
+.q-header { font-size:11px; color:var(--muted); margin-bottom:8px; }
+.q-text { font-size:15px; font-weight:500; line-height:1.7; margin-bottom:14px; }
+.q-note { font-size:12px; color:var(--muted); margin-top:-8px; margin-bottom:10px; }
+
+.opts-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.opt-btn {
+  padding:11px 13px; border-radius:10px;
+  border:1.5px solid rgba(78,205,196,0.25);
+  background:var(--panel2); color:var(--text);
+  cursor:pointer; font-family:'Noto Sans TC',sans-serif;
+  font-size:13px; text-align:left; transition:all 0.18s; line-height:1.4;
+}
+.opt-btn:hover:not(:disabled) {
+  border-color:var(--water); background:rgba(78,205,196,0.08);
+  transform:translateY(-2px);
+}
+.opt-btn:disabled { cursor:default; }
+.opt-btn.correct {
+  background:var(--correct); border-color:var(--correct-border);
+  animation:pop-correct 0.4s cubic-bezier(.34,1.56,.64,1);
+}
+.opt-btn.wrong {
+  background:var(--wrong); border-color:var(--wrong-border);
+  animation:shake 0.4s ease;
+}
+@keyframes pop-correct {
+  0%   { transform:scale(1); }
+  50%  { transform:scale(1.06); }
+  100% { transform:scale(1); }
+}
+@keyframes shake {
+  0%,100% { transform:translateX(0); }
+  20%     { transform:translateX(-6px); }
+  40%     { transform:translateX(6px); }
+  60%     { transform:translateX(-4px); }
+  80%     { transform:translateX(4px); }
+}
+
+/* ── FEEDBACK ── */
+.fb-box {
+  display:none; margin-top:12px; padding:10px 14px;
+  border-radius:10px; font-size:13px; line-height:1.6;
+}
+.fb-box.show { display:block; animation:fadeIn 0.3s ease; }
+.fb-box.ok { background:rgba(78,205,196,0.1); border:1px solid var(--correct-border); color:#90e8e0; }
+.fb-box.fail { background:rgba(239,71,111,0.1); border:1px solid var(--wrong-border); color:#f0a0b0; }
+
+/* ── NEXT BTN ── */
+.next-btn {
+  display:none; margin-top:14px; padding:10px 26px; border-radius:10px;
+  background:linear-gradient(135deg,var(--water2),#1a6e80);
+  color:#fff; border:none; cursor:pointer;
+  font-family:'Noto Sans TC',sans-serif; font-size:14px;
+  transition:all 0.2s; box-shadow:0 4px 14px rgba(42,157,143,0.35);
+}
+.next-btn:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(78,205,196,0.4); }
+.next-btn.show { display:inline-block; animation:fadeIn 0.3s ease; }
+
+/* ── FILL ── */
+.fill-input {
+  width:100%; padding:10px 14px; margin-top:10px;
+  border-radius:10px; border:1.5px solid rgba(78,205,196,0.3);
+  background:var(--panel2); color:var(--text);
+  font-family:'Noto Sans TC',sans-serif; font-size:14px;
+  backdrop-filter:blur(6px); transition:border-color 0.2s;
+}
+.fill-input:focus { outline:none; border-color:var(--water); }
+.sub-btn {
+  margin-top:8px; padding:8px 22px; border-radius:10px;
+  background:var(--panel2); color:var(--gold);
+  border:1px solid var(--border); cursor:pointer;
+  font-size:13px; font-family:'Noto Sans TC',sans-serif; transition:all 0.2s;
+}
+.sub-btn:hover { background:rgba(78,205,196,0.12); border-color:var(--water); }
+
+/* ── CONFETTI ── */
+#confetti-layer {
+  position:fixed; top:0; left:0; width:100%; height:100%;
+  pointer-events:none; z-index:999; overflow:hidden;
+}
+.conf {
+  position:absolute; width:10px; height:10px; border-radius:2px;
+  top:-20px; opacity:0;
+  animation:conf-fall 1.2s ease-out forwards;
+}
+@keyframes conf-fall {
+  0%   { opacity:1; transform:translateY(0) rotate(0deg); }
+  100% { opacity:0; transform:translateY(100vh) rotate(720deg); }
+}
+
+/* ── CHAR BUBBLE ── */
+.char-bubble {
+  display:flex; align-items:flex-end; gap:12px; margin-bottom:10px;
+}
+.char-icon {
+  font-size:38px; flex-shrink:0;
+  animation:char-float 3s ease-in-out infinite;
+}
+@keyframes char-float {
+  0%,100% { transform:translateY(0); }
+  50%      { transform:translateY(-6px); }
+}
+.char-text {
+  background:rgba(78,205,196,0.08); border:1px solid var(--border);
+  border-radius:12px 12px 12px 2px; padding:10px 14px;
+  font-size:13px; color:var(--text); line-height:1.6; max-width:85%;
+  backdrop-filter:blur(6px); animation:fadeIn 0.3s ease;
+}
+
+/* ── DIALOGUE ── */
+.dial {
+  background:rgba(78,205,196,0.06); border-left:3px solid var(--water2);
+  border-radius:0 8px 8px 0; padding:10px 14px; margin-bottom:10px;
+  font-size:13px; line-height:1.6; color:#90d8d4;
+}
+
+/* ── RESULT ── */
+.result-card {
+  display:none; text-align:center; padding:32px 20px;
+  background:var(--panel); border:1px solid var(--border);
+  border-radius:16px; backdrop-filter:blur(10px);
+  animation:card-in 0.5s cubic-bezier(.34,1.56,.64,1);
+}
+.result-card h2 {
+  font-family:'Noto Serif TC',serif; font-size:20px;
+  color:var(--gold); margin-bottom:10px;
+}
+.result-big {
+  font-size:56px; margin:12px 0; display:inline-block;
+  animation:char-float 2s ease-in-out infinite;
+}
+.result-score { font-size:20px; font-weight:700; color:var(--gold); margin-bottom:6px; }
+.result-msg {
+  font-size:15px; color:var(--water); margin-bottom:6px; line-height:1.6;
+  font-family:'Noto Serif TC',serif;
+}
+.result-sub { font-size:12px; color:var(--muted); margin-bottom:20px; }
+.retry-btn {
+  padding:11px 30px; border-radius:12px;
+  background:linear-gradient(135deg,var(--water2),#1a6e80);
+  color:#fff; border:none; cursor:pointer; font-size:15px;
+  font-family:'Noto Sans TC',sans-serif; transition:all 0.2s;
+  box-shadow:0 4px 16px rgba(42,157,143,0.35);
+}
+.retry-btn:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(78,205,196,0.5); }
+
+/* ── STAR BURST ── */
+.star-burst {
+  position:fixed; pointer-events:none; z-index:1000;
+  font-size:20px; animation:star-fly 0.8s ease-out forwards;
+}
+@keyframes star-fly {
+  0%   { opacity:1; transform:translate(0,0) scale(0.5); }
+  100% { opacity:0; transform:translate(var(--tx),var(--ty)) scale(1.5); }
+}
+
+.page-tip { text-align:center; font-size:12px; color:var(--muted); margin-top:24px; position:relative; z-index:1; }
+</style>
+</head>
+<body>
+
+<div id="confetti-layer"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="grade-badge">🌊 國中二年級下學期</div>
+  <div class="hero-title">⚔️ 鬼殺隊英文修煉場</div>
+  <div class="hero-sub">英語4 · Lesson 3 · Our Food Smells Good · 連綴動詞 ✕ 食物單字</div>
+  <div class="wave-deco">
+    <div class="wave-dot"></div><div class="wave-dot"></div>
+    <div class="wave-dot"></div><div class="wave-dot"></div>
+    <div class="wave-dot"></div>
+  </div>
+</div>
+
+<!-- SCORE BAR -->
+<div style="max-width:720px;margin:0 auto;padding:0 12px;position:relative;z-index:1;">
+  <div class="score-bar">
+    <span class="label">🌊 水之積分</span>
+    <div class="prog-wrap"><div class="prog-fill" id="gProgress"></div></div>
+    <span class="val" id="gScore">0 / 0</span>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-wrap">
+  <button class="tab-btn active" onclick="switchTab('vocab',this)">📚 食物單字</button>
+  <button class="tab-btn" onclick="switchTab('grammar',this)">📖 文法解說</button>
+  <button class="tab-btn" onclick="switchTab('q1',this)">⚔️ 選擇題</button>
+  <button class="tab-btn" onclick="switchTab('q2',this)">✍️ 克漏字</button>
+  <button class="tab-btn" onclick="switchTab('q3',this)">💬 情境題</button>
+</div>
+
+<!-- VOCAB -->
+<div class="section active" id="tab-vocab">
+  <p class="sec-label">🌊 點一下卡片看音標和例句！</p>
+  <div class="vocab-grid" id="vocabGrid"></div>
+</div>
+
+<!-- GRAMMAR -->
+<div class="section" id="tab-grammar">
+  <div class="grammar-box">
+    <h3>💧 連綴動詞（Linking Verbs）— 水之呼吸：文法基礎</h3>
+    <div class="pattern">① 主詞 + 連綴動詞 + <strong>形容詞</strong>
+      <div class="ex">✅ The food <strong>smells</strong> good.（食物聞起來很好）</div>
+      <div class="ex">✅ This soup <strong>tastes</strong> great.（湯嚐起來很棒）</div>
+      <div class="warn">❌ smells goodly → 連綴動詞後面接「形容詞」，不是副詞！</div>
+    </div>
+    <div class="pattern">② 主詞 + 連綴動詞 + <strong>like</strong> + 名詞
+      <div class="ex">✅ The coffee <strong>smells like</strong> roses.（咖啡聞起來像玫瑰）</div>
+    </div>
+    <div class="pattern">③ become / get + 形容詞比較級 + and + 比較級（越來越……）
+      <div class="ex">✅ The pizza <strong>gets hotter and hotter</strong>.（披薩越來越燙）</div>
+    </div>
+  </div>
+  <div class="grammar-box">
+    <h3>🔥 常考連綴動詞</h3>
+    <div class="pattern">👀 look（看起來）　👃 smell（聞起來）　👅 taste（嚐起來）
+      <br>👂 sound（聽起來）　🤚 feel（感覺）
+      <br>🔄 become / get（變得）
+    </div>
+  </div>
+  <div class="grammar-box">
+    <h3>⚡ 使役動詞 make / have / let</h3>
+    <div class="pattern">主詞 + 使役動詞 + 受詞 + <strong>原形動詞</strong>（不加 to！不加 ing！）
+      <div class="ex">✅ Mom <strong>makes</strong> me <strong>eat</strong> vegetables.（媽媽叫我吃蔬菜）</div>
+      <div class="ex">✅ She <strong>lets</strong> me <strong>have</strong> some pizza.（她讓我吃些披薩）</div>
+      <div class="warn">❌ makes me to eat / makes me eating → 都是錯的！</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q1 -->
+<div class="section" id="tab-q1">
+  <div id="q1CharWrap" class="char-bubble"></div>
+  <div class="card" id="q1Card">
+    <div class="q-header" id="q1Header"></div>
+    <div class="q-text" id="q1Text"></div>
+    <div class="q-note" id="q1Note"></div>
+    <div class="opts-grid" id="q1Opts"></div>
+    <div class="fb-box" id="q1Fb"></div>
+    <button class="next-btn" id="q1Next" onclick="next(1)">下一題 💧</button>
+  </div>
+  <div class="result-card" id="q1Result"></div>
+</div>
+
+<!-- Q2 -->
+<div class="section" id="tab-q2">
+  <div id="q2CharWrap" class="char-bubble"></div>
+  <div class="card" id="q2Card">
+    <div class="q-header" id="q2Header"></div>
+    <div class="q-text" id="q2Text"></div>
+    <div style="font-size:12px;color:var(--muted);margin-top:4px;" id="q2Hint"></div>
+    <input class="fill-input" id="q2Input" placeholder="填入答案（小寫即可）…" onkeydown="if(event.key==='Enter')submitFill()">
+    <button class="sub-btn" onclick="submitFill()">確認 ✓</button>
+    <div class="fb-box" id="q2Fb"></div>
+    <button class="next-btn" id="q2Next" onclick="next(2)">下一題 💧</button>
+  </div>
+  <div class="result-card" id="q2Result"></div>
+</div>
+
+<!-- Q3 -->
+<div class="section" id="tab-q3">
+  <div id="q3CharWrap" class="char-bubble"></div>
+  <div class="card" id="q3Card">
+    <div class="q-header" id="q3Header"></div>
+    <div class="dial" id="q3Dial" style="display:none"></div>
+    <div class="q-text" id="q3Text"></div>
+    <div class="opts-grid" id="q3Opts"></div>
+    <div class="fb-box" id="q3Fb"></div>
+    <button class="next-btn" id="q3Next" onclick="next(3)">下一題 💧</button>
+  </div>
+  <div class="result-card" id="q3Result"></div>
+</div>
+
+<p class="page-tip">🌊 義勇說：只要有心，人人都是柱！繼續努力！</p>
+
+<script>
+// ── DATA ──────────────────────────────────────────────
+const vocab=[
+  {emoji:'🥗',en:'salad',zh:'沙拉',ipa:'[ˋsæləd]',ex:'One plate of fruit salad is enough. 一盤水果沙拉就夠了。'},
+  {emoji:'🍔',en:'hamburger / burger',zh:'漢堡',ipa:'[ˋhæmbɚgɚ]',ex:'Did you have two hamburgers for lunch? 你午餐吃了兩個漢堡嗎？'},
+  {emoji:'☕',en:'coffee',zh:'咖啡',ipa:'[ˋkɑfɪ]',ex:'The coffee smells great! 咖啡聞起來超棒！'},
+  {emoji:'🥩',en:'steak',zh:'牛排',ipa:'[stek]',ex:'Would you like a piece of steak? 你想要一片牛排嗎？'},
+  {emoji:'🍟',en:'French fries',zh:'薯條',ipa:'[frɛntʃ fraɪz]',ex:'I want a large order of French fries. 我要一份大薯條。'},
+  {emoji:'🍗',en:'fried chicken',zh:'炸雞',ipa:'[fraɪd ˋtʃɪkɪn]',ex:'Ian bought some fried chicken for his son. 伊恩買了一些炸雞給他兒子。'},
+  {emoji:'🧀',en:'cheese',zh:'起司',ipa:'[tʃiz]',ex:'The pizza with double cheese tastes so good. 雙層起司披薩好好吃。'},
+  {emoji:'🥩',en:'pork',zh:'豬肉',ipa:'[pɔrk]',ex:'What do we call meat from a pig? We call it pork.'},
+  {emoji:'🍲',en:'bean soup',zh:'豆湯',ipa:'[bin sup]',ex:'Yes, I ordered two bowls of bean soup. 我點了兩碗豆湯。'},
+  {emoji:'🥦',en:'vegetable',zh:'蔬菜',ipa:'[ˋvɛdʒətəbl]',ex:'Sophia eats rice, meat, and lots of vegetables every day.'},
+  {emoji:'🍕',en:'pizza',zh:'披薩',ipa:'[ˋpitsə]',ex:'Do you like pizza? 你喜歡披薩嗎？'},
+  {emoji:'🍞',en:'toast',zh:'吐司',ipa:'[tost]',ex:'I want to have beans on toast for breakfast. 我早餐想吃豆子吐司。'},
+  {emoji:'🥐',en:'bun',zh:'圓麵包',ipa:'[bʌn]',ex:'We bought some sweet buns at the bakery. 我們在麵包店買了甜圓麵包。'},
+  {emoji:'🍖',en:'meat',zh:'肉',ipa:'[mit]',ex:'This dish has meat in it, but those two don\'t. 這道菜有肉，但另外兩道沒有。'},
+];
+
+const chars=[
+  {icon:'🌊',line:'水之呼吸！專注！答對你就晉升柱了！'},
+  {icon:'⚔️',line:'義勇說：集中精神，連綴動詞很重要！'},
+  {icon:'🐉',line:'記住！連綴動詞後面接「形容詞」！'},
+  {icon:'💧',line:'加油！你已經比昨天的自己強了！'},
+  {icon:'🌊',line:'smell、taste、sound、look、feel……背起來！'},
+];
+
+const q1s=[
+  {q:'The pizza _____ so good!',note:'披薩「聞起來」很棒',
+   opts:['smells','sees','runs','listens'],ans:0,
+   tip:'smell（聞起來）是連綴動詞，後接形容詞！'},
+  {q:'The bean soup _____ hot.',note:'豆湯「嚐起來」很燙',
+   opts:['tastes','eats','drinks','looks'],ans:0,
+   tip:'taste（嚐起來）用在食物！'},
+  {q:'This music _____ great!',note:'音樂「聽起來」很棒',
+   opts:['sounds','smells','tastes','feels'],ans:0,
+   tip:'sound（聽起來）搭配音樂！'},
+  {q:'The fried chicken _____ better and better.',note:'炸雞「越來越好吃」',
+   opts:['gets','goes','runs','takes'],ans:0,
+   tip:'get + 比較級 + and + 比較級 = 越來越……！'},
+  {q:'Mom makes me _____ vegetables every day.',note:'使役動詞 make + 受詞 + ？？？',
+   opts:['eat','eating','to eat','ate'],ans:0,
+   tip:'make 是使役動詞，後接受詞，再接「原形動詞」！不加 to！'},
+  {q:'The steak looks _____ tonight.',note:'牛排看起來怎麼樣',
+   opts:['deliciously','delicious','more delicious','most delicious'],ans:1,
+   tip:'連綴動詞後接「形容詞」，不是副詞！delicious 是形容詞，deliciously 是副詞（錯！）'},
+  {q:'"How does the coffee smell?" 正確的回答是：',note:'',
+   opts:['It smells like flowers.','It sounds great.','It looks wonderful.','It feels soft.'],ans:0,
+   tip:'coffee 用鼻子聞 → smell。smell like + 名詞 = 聞起來像……'},
+  {q:'The soup _____ better after you add salt.',note:'加鹽之後湯變好喝',
+   opts:['tastes','smells','sounds','looks'],ans:0,
+   tip:'喝湯/吃東西 → taste！'},
+  {q:'She lets him _____ some pizza.',note:'使役動詞 let + 受詞 + ？？？',
+   opts:['have','having','to have','had'],ans:0,
+   tip:'let 是使役動詞，後接原形動詞，不加 to！'},
+  {q:'下面哪個句子正確？',note:'',
+   opts:['The steak smells good.','The steak smells well.','The steak smells goodly.','The steak smells nicely.'],
+   ans:0,tip:'連綴動詞後接形容詞！good 是形容詞（正確），well/goodly/nicely 都是副詞（錯！）'},
+  {q:'"He has his students _____ the food."',note:'使役動詞 have + 受詞 + 原形動詞',
+   opts:['taste','tasting','to taste','tasted'],ans:0,
+   tip:'have（使役動詞）後接受詞，再接「原形動詞」！'},
+  {q:'French fries _____ delicious when they are hot.',note:'熱的時候薯條「嚐起來」很好吃',
+   opts:['taste','smell','sound','look'],ans:0,
+   tip:'吃的食物用 taste！smell 是聞，sound 是聽。'},
+];
+
+const q2s=[
+  {q:'The salad _____ fresh.（沙拉「嚐起來」很新鮮）',ans:['tastes'],hint:'感官動詞：t____s'},
+  {q:'The coffee _____ great!（咖啡「聞起來」很棒）',ans:['smells'],hint:'感官動詞：sm____s'},
+  {q:'Mom makes me _____ vegetables.（媽媽讓我吃蔬菜）',ans:['eat'],hint:'使役動詞後接原形動詞！'},
+  {q:'The pizza gets hotter and _____.（披薩越來越燙）',ans:['hotter'],hint:'比較級 + and + 比較級'},
+  {q:'The soup _____ like chicken.（湯喝起來像雞肉）',ans:['tastes'],hint:'吃/喝食物 → t____s'},
+  {q:'This music _____ good.（音樂「聽起來」很棒）',ans:['sounds'],hint:'聽 → so____s'},
+  {q:'The steak _____ terrible.（牛排「聞起來」很糟）',ans:['smells'],hint:'鼻子聞 → sm____s'},
+  {q:'She lets him _____ some French fries.（她讓他吃薯條）',ans:['have','eat'],hint:'let + 受詞 + 原形動詞'},
+  {q:'The fried chicken _____ crispy.（炸雞「嚐起來」酥脆）',ans:['tastes'],hint:'嚐食物 → t____s'},
+  {q:'The cheese _____ delicious!（起司「嚐起來」美味）',ans:['tastes'],hint:'嚐起來 → t____s'},
+];
+
+const q3s=[
+  {dial:'🍕 你和朋友在餐廳，剛上了一盤很香的披薩。',
+   q:'你想說「這披薩聞起來超棒！」，應該怎麼說？',
+   opts:['This pizza smells great!','This pizza sounds great!','This pizza tastes great!','This pizza looks great!'],
+   ans:0,tip:'聞香味 → smell！This pizza smells great!'},
+  {dial:'🥗 媽媽做了沙拉，你覺得很好吃。',
+   q:'「這沙拉嚐起來好新鮮！」，選正確的句子：',
+   opts:['The salad tastes so fresh!','The salad sounds so fresh!','The salad smells freshly!','The salad feels so fresh!'],
+   ans:0,tip:'吃東西 → taste！fresh 是形容詞（正確）。'},
+  {dial:'👩‍🏫 老師問全班：「How does the fried chicken taste?」',
+   q:'正確的回答是：',
+   opts:['It tastes great!','It smells great!','It sounds great!','It looks great!'],
+   ans:0,tip:'問 taste → 回答也用 taste！'},
+  {dial:'🍞 你看到朋友不想吃蔬菜。',
+   q:'「媽媽讓我每天吃蔬菜。」怎麼說？',
+   opts:['Mom makes me eat vegetables every day.','Mom makes me to eat vegetables every day.','Mom makes me eating vegetables every day.','Mom makes me ate vegetables every day.'],
+   ans:0,tip:'make + 受詞 + 原形動詞（不加 to，不加 ing）！'},
+  {dial:'🍔 朋友說漢堡越來越辣。',
+   q:'「漢堡越來越辣。」怎麼說？',
+   opts:['The burger gets spicier and spicier.','The burger gets spicier and spicy.','The burger is more spicy and more spicy.','The burger gets most spicy.'],
+   ans:0,tip:'越來越…… → get + 比較級 + and + 比較級！'},
+  {dial:'☕ 你媽媽問你：「What does the coffee smell like?」',
+   q:'你回答「咖啡聞起來像巧克力！」怎麼說？',
+   opts:['The coffee smells like chocolate!','The coffee tastes like chocolate!','The coffee looks like chocolate!','The coffee sounds like chocolate!'],
+   ans:0,tip:'smell like + 名詞 = 聞起來像……！'},
+  {dial:'🍖 同學問你喜不喜歡豬肉。',
+   q:'「這道豬肉料理嚐起來很油膩。」怎麼說？',
+   opts:['This pork dish tastes greasy.','This pork dish smells greasy.','This pork dish sounds greasy.','This pork dish tastes greasily.'],
+   ans:0,tip:'嚐起來 → tastes！連綴動詞後接形容詞 greasy，不是副詞 greasily！'},
+];
+
+const resultMsgs={
+  100:{emoji:'🏆',char:'義勇微微點了頭，表示認可……',main:'完美！水之呼吸全數斬滅！',sub:'你已是水柱等級的英文高手！'},
+  90: {emoji:'💧',char:'炭治郎大叫：「你好厲害！！！」',main:'非常優秀！幾乎是柱的實力了！',sub:'再練習幾次，你就是真正的柱！'},
+  80: {emoji:'⚔️',char:'善逸說：「哇你好強，我都不行……」',main:'很棒！你的連綴動詞越來越熟練了！',sub:'再確認一下副詞 vs 形容詞的差異！'},
+  70: {emoji:'🌊',char:'炭治郎說：「你正在進步的路上！」',main:'不錯！繼續修煉！',sub:'多練幾次使役動詞那幾題！'},
+  60: {emoji:'💪',char:'善逸說：「我也是練很久才學會的！」',main:'快要突破了！再衝一次！',sub:'記住：連綴動詞後接形容詞，不是副詞！'},
+  0:  {emoji:'🌸',char:'炭治郎說：「不怕跌倒，我也跌了很多次！」',main:'不要放棄！每次都在進步！',sub:'先看文法解說，再來挑戰！'},
+};
+
+function getMsg(pct){
+  if(pct===100)return resultMsgs[100];
+  if(pct>=90)return resultMsgs[90];
+  if(pct>=80)return resultMsgs[80];
+  if(pct>=70)return resultMsgs[70];
+  if(pct>=60)return resultMsgs[60];
+  return resultMsgs[0];
+}
+
+// ── STATE ────────────────────────────────────────────
+const state={q1:{i:0,s:0,t:0},q2:{i:0,s:0,t:0},q3:{i:0,s:0,t:0}};
+
+function updateBar(){
+  const s=state.q1.s+state.q2.s+state.q3.s;
+  const t=state.q1.t+state.q2.t+state.q3.t;
+  document.getElementById('gScore').textContent=s+' / '+t;
+  document.getElementById('gProgress').style.width=(t?Math.round(s/t*100):0)+'%';
+}
+
+// ── 語音發音 ─────────────────────────────────────────
+function speak(text, btn){
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-US';
+  utter.rate = 0.85;
+  utter.pitch = 1.0;
+  if(btn){
+    btn.textContent = '🔊';
+    btn.style.color = '#ffd166';
+    utter.onend = () => { btn.textContent = '🔈'; btn.style.color = ''; };
+  }
+  window.speechSynthesis.speak(utter);
+}
+
+function speakBtn(text){
+  const safe = text.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+  return `<button class="speak-btn" data-speak="${safe}" onclick="event.stopPropagation();speak(this.dataset.speak,this)" title="點我聽發音">🔈</button>`;
+}
+
+const hasEng = t => /[A-Za-z]{2,}/.test(t);
+
+function renderVocab(){
+  document.getElementById('vocabGrid').innerHTML=vocab.map((v,i)=>{
+    // 例句第一句是英文，第二句是中文
+    const exEng = v.ex.split('。')[0] || v.ex.split(' ').slice(0,8).join(' ');
+    return `<div class="vi" id="vi${i}" onclick="toggleVi(${i})">
+      <div class="vi-emoji">${v.emoji}</div>
+      <div class="vi-en">${v.en} ${speakBtn(v.en)}</div>
+      <div class="vi-zh">${v.zh}</div>
+      <div class="vi-ipa">${v.ipa}</div>
+      <div class="vi-ex">${v.ex} ${speakBtn(exEng.trim())}</div>
+    </div>`;
+  }).join('');
+}
+function toggleVi(i){document.getElementById('vi'+i).classList.toggle('open');}
+
+function switchTab(name,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  btn.classList.add('active');
+  if(name==='q1'&&state.q1.t===0&&state.q1.i===0)renderQ(1);
+  if(name==='q2'&&state.q2.t===0&&state.q2.i===0)renderQ(2);
+  if(name==='q3'&&state.q3.t===0&&state.q3.i===0)renderQ(3);
+}
+
+function showChar(n){
+  const c=chars[Math.floor(Math.random()*chars.length)];
+  const wrap=document.getElementById('q'+n+'CharWrap');
+  wrap.innerHTML=`<div class="char-icon">${c.icon}</div><div class="char-text">${c.line}</div>`;
+}
+
+function renderQ(n){
+  const qs=n===1?q1s:n===2?q2s:q3s;
+  const s=state['q'+n];
+  if(s.i>=qs.length){showResult(n);return;}
+  const q=qs[s.i];
+  const card=document.getElementById('q'+n+'Card');
+  const res=document.getElementById('q'+n+'Result');
+  card.style.display='block';res.style.display='none';
+  card.style.animation='none';card.offsetHeight;card.style.animation='card-in 0.35s cubic-bezier(.34,1.56,.64,1)';
+  document.getElementById('q'+n+'Header').textContent=`第 ${s.i+1} 題 / ${qs.length}　｜　得分：${s.s} / ${s.t}`;
+  document.getElementById('q'+n+'Fb').className='fb-box';
+  document.getElementById('q'+n+'Next').classList.remove('show');
+  showChar(n);
+
+  if(n===1){
+    document.getElementById('q1Text').innerHTML=q.q+(hasEng(q.q)?' '+speakBtn(q.q):'');
+    document.getElementById('q1Note').textContent=q.note||'';
+    document.getElementById('q1Opts').innerHTML=q.opts.map((o,i)=>
+      `<button class="opt-btn" onclick="ans1(${i})">${o}${hasEng(o)?' '+speakBtn(o):''}</button>`).join('');
+  }else if(n===2){
+    document.getElementById('q2Text').innerHTML=q.q+(hasEng(q.q)?' '+speakBtn(q.q):'');
+    document.getElementById('q2Hint').textContent='💡 提示：'+q.hint;
+    const inp=document.getElementById('q2Input');
+    inp.value='';inp.disabled=false;
+    document.querySelector('#tab-q2 .sub-btn').disabled=false;
+  }else{
+    const d=document.getElementById('q3Dial');
+    if(q.dial){d.style.display='block';d.innerHTML=q.dial+(hasEng(q.dial)?' '+speakBtn(q.dial):'');}
+    else d.style.display='none';
+    document.getElementById('q3Text').innerHTML=q.q+(hasEng(q.q)?' '+speakBtn(q.q):'');
+    document.getElementById('q3Opts').innerHTML=q.opts.map((o,i)=>
+      `<button class="opt-btn" onclick="ans3(${i})">${o}${hasEng(o)?' '+speakBtn(o):''}</button>`).join('');
+  }
+}
+
+function fireConfetti(good){
+  const layer=document.getElementById('confetti-layer');
+  const colors=good?['#4ecdc4','#ffd166','#a0f0e0','#c0e8ff','#ffe0a0']:['#ef476f','#ffb070'];
+  const emojis=good?['💧','⭐','✨','🌊']:['💪'];
+  for(let i=0;i<(good?18:5);i++){
+    const el=document.createElement('div');
+    el.className='conf';
+    if(good&&Math.random()>0.5){
+      el.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+      el.style.cssText='background:none;font-size:18px;width:auto;height:auto;';
+    }else{
+      el.style.background=colors[Math.floor(Math.random()*colors.length)];
+      el.style.borderRadius=Math.random()>0.5?'50%':'2px';
+    }
+    el.style.left=Math.random()*100+'%';
+    el.style.animationDuration=(0.8+Math.random()*0.8)+'s';
+    el.style.animationDelay=(Math.random()*0.4)+'s';
+    layer.appendChild(el);
+    setTimeout(()=>el.remove(),2000);
+  }
+}
+
+function starBurst(btn){
+  const rect=btn.getBoundingClientRect();
+  ['💧','✨','⭐','🌊','💫'].forEach((emoji,i)=>{
+    const el=document.createElement('div');
+    el.className='star-burst';el.textContent=emoji;
+    el.style.left=rect.left+rect.width/2+'px';
+    el.style.top=rect.top+rect.height/2+'px';
+    const angle=(i/5)*360;const dist=45+Math.random()*50;
+    el.style.setProperty('--tx',Math.cos(angle*Math.PI/180)*dist+'px');
+    el.style.setProperty('--ty',Math.sin(angle*Math.PI/180)*dist+'px');
+    el.style.animationDelay=(i*0.08)+'s';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),1200);
+  });
+}
+
+function ans1(i){
+  const s=state.q1;const q=q1s[s.i];
+  const btns=document.querySelectorAll('#q1Opts .opt-btn');
+  btns.forEach(b=>b.disabled=true);s.t++;
+  const fb=document.getElementById('q1Fb');
+  const correct=q.opts[q.ans];
+  if(i===q.ans){
+    s.s++;btns[i].classList.add('correct');
+    fb.innerHTML='💧 正確！'+q.tip;fb.className='fb-box show ok';
+    fireConfetti(true);starBurst(btns[i]);
+  }else{
+    btns[i].classList.add('wrong');btns[q.ans].classList.add('correct');
+    fb.innerHTML=`💪 答錯了！${q.tip}<br>✅ 正確：${correct} ${speakBtn(correct)}`;
+    fb.className='fb-box show fail';fireConfetti(false);
+  }
+  updateBar();document.getElementById('q1Next').classList.add('show');
+}
+
+function submitFill(){
+  const s=state.q2;const q=q2s[s.i];
+  const inp=document.getElementById('q2Input');
+  const val=inp.value.trim().toLowerCase();
+  inp.disabled=true;document.querySelector('#tab-q2 .sub-btn').disabled=true;s.t++;
+  const fb=document.getElementById('q2Fb');
+  const ok=q.ans.some(a=>val===a.toLowerCase());
+  if(ok){
+    s.s++;fb.innerHTML=`💧 正確！答案是：${q.ans[0]} ${speakBtn(q.ans[0])}`;
+    fb.className='fb-box show ok';fireConfetti(true);
+  }else{
+    fb.innerHTML=`💪 答錯了！正確答案是：${q.ans[0]} ${speakBtn(q.ans[0])}`;
+    fb.className='fb-box show fail';fireConfetti(false);
+  }
+  updateBar();document.getElementById('q2Next').classList.add('show');
+}
+
+function ans3(i){
+  const s=state.q3;const q=q3s[s.i];
+  const btns=document.querySelectorAll('#q3Opts .opt-btn');
+  btns.forEach(b=>b.disabled=true);s.t++;
+  const fb=document.getElementById('q3Fb');
+  const correct=q.opts[q.ans];
+  if(i===q.ans){
+    s.s++;btns[i].classList.add('correct');
+    fb.innerHTML='💧 正確！'+q.tip;fb.className='fb-box show ok';
+    fireConfetti(true);starBurst(btns[i]);
+  }else{
+    btns[i].classList.add('wrong');btns[q.ans].classList.add('correct');
+    fb.innerHTML=`💪 答錯了！${q.tip}<br>✅ 正確：${correct} ${speakBtn(correct)}`;
+    fb.className='fb-box show fail';fireConfetti(false);
+  }
+  updateBar();document.getElementById('q3Next').classList.add('show');
+}
+
+function next(n){state['q'+n].i++;renderQ(n);}
+
+function showResult(n){
+  const s=state['q'+n];
+  document.getElementById('q'+n+'Card').style.display='none';
+  document.getElementById('q'+n+'CharWrap').innerHTML='';
+  const pct=s.t?Math.round(s.s/s.t*100):0;
+  const m=getMsg(pct);
+  setTimeout(()=>fireConfetti(true),100);
+  setTimeout(()=>fireConfetti(true),500);
+  if(pct>=80)setTimeout(()=>fireConfetti(true),900);
+  const r=document.getElementById('q'+n+'Result');
+  r.innerHTML=`
+    <div style="font-size:13px;color:var(--muted);margin-bottom:8px">${m.char}</div>
+    <div class="result-big">${m.emoji}</div>
+    <div class="result-score">${s.s} / ${s.t} 題正確（${pct}%）</div>
+    <div class="result-msg">${m.main}</div>
+    <div class="result-sub">${m.sub}</div>
+    <button class="retry-btn" onclick="retryQ(${n})">再挑戰一次 🔄</button>`;
+  r.style.display='block';
+}
+
+function retryQ(n){
+  state['q'+n]={i:0,s:0,t:0};
+  document.getElementById('q'+n+'Result').style.display='none';
+  document.getElementById('q'+n+'Card').style.display='block';
+  renderQ(n);updateBar();
+}
+
+renderVocab();
+</script>
+</body>
+</html>
